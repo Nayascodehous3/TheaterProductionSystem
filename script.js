@@ -1,196 +1,75 @@
 
-// THEATER PRODUCTION SYSTEM
-// JavaScript Functionality
+// Show Login Section
 
-// 1. Show Login Form
 function showLogin() {
-    const loginSection = document.getElementById("loginSection");
-    const signupSection = document.getElementById("signupSection");
 
-    signupSection.hidden = true;
-    loginSection.hidden = false;
+    document.getElementById("loginSection").hidden = false;
 
-    loginSection.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("signupSection").hidden = true;
+
+    document.getElementById("loginSection").scrollIntoView({
+        behavior: "smooth"
+    });
+
 }
 
-// 2. Show Sign Up Form
+
+// Show Signup Section
+
 function showSignup() {
-    const signupSection = document.getElementById("signupSection");
-    const loginSection = document.getElementById("loginSection");
 
-    loginSection.hidden = true;
-    signupSection.hidden = false;
+    document.getElementById("signupSection").hidden = false;
 
-    signupSection.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("loginSection").hidden = true;
+
+    document.getElementById("signupSection").scrollIntoView({
+        behavior: "smooth"
+    });
+
 }
 
-// 3. Show Add Production Form
+
+// Show Production Form
+
 function showProductionForm() {
+
     const form = document.getElementById("productionForm");
 
-    form.hidden = false;
-    form.scrollIntoView({ behavior: "smooth" });
+    form.hidden = !form.hidden;
+
 }
 
-// 4. Load Saved Productions
-let productions = [];
 
-try {
-    productions = JSON.parse(
-        localStorage.getItem("productions")
-    ) || [];
+// Display Signup Messages
 
-    if (!Array.isArray(productions)) {
-        productions = [];
-    }
-} catch (error) {
-    productions = [];
-}
+document.addEventListener("DOMContentLoaded", function() {
 
-// 5. Display Productions
-function displayProductions() {
-    const productionList = document.getElementById("productionList");
+    const params = new URLSearchParams(window.location.search);
 
-    productionList.innerHTML = "";
+    const status = params.get("signup");
 
-    productions.forEach((production, index) => {
-        const card = document.createElement("div");
-        card.className = "production-card";
+    const message = document.getElementById("signupMessage");
 
-        const title = document.createElement("h3");
-        title.textContent = production.name;
-
-        const description = document.createElement("p");
-        description.textContent = production.description;
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-
-        deleteButton.addEventListener("click", function () {
-            deleteProduction(index);
-        });
-
-const editButton = document.createElement("button");
-editButton.textContent = "Edit";
-editButton.style.marginRight = "10px";
-
-editButton.addEventListener("click", function () {
-    const newName = prompt(
-        "Edit production name:",
-        production.name
-    );
-
-    if (newName === null) return;
-
-    const newDescription = prompt(
-        "Edit description:",
-        production.description
-    );
-
-    if (newDescription === null) return;
-
-    if (!newName.trim() || !newDescription.trim()) {
-        alert("Fields cannot be empty.");
+    if (!status || !message) {
         return;
     }
 
-    productions[index].name = newName.trim();
-    productions[index].description = newDescription.trim();
+    document.getElementById("signupSection").hidden = false;
 
-    localStorage.setItem(
-        "productions",
-        JSON.stringify(productions)
-    );
+    const messages = {
 
-    displayProductions();
+        success: "Account created successfully!",
+
+        exists: "This email is already registered.",
+
+        invalid: "Please enter a valid email address.",
+
+        empty: "Please fill in all fields.",
+
+        error: "Something went wrong. Please try again."
+
+    };
+
+    message.textContent = messages[status] || "";
+
 });
-
-        card.appendChild(title);
-        card.appendChild(description);
-        card.appendChild(editButton);
-        card.appendChild(deleteButton);
-
-        productionList.appendChild(card);
-    });
-}
-
-// 6. Save New Production
-document.getElementById("addProductionForm")
-    .addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-        const name = document.getElementById("productionName").value.trim();
-
-        const description = document.getElementById(
-            "productionDescription"
-        ).value.trim();
-
-        if (!name || !description) {
-            alert("Please complete all fields.");
-            return;
-        }
-
-        const newProduction = {
-            name: name,
-            description: description
-        };
-
-        productions.push(newProduction);
-
-        localStorage.setItem(
-            "productions",
-            JSON.stringify(productions)
-        );
-
-        displayProductions();
-
-        document.getElementById("addProductionForm").reset();
-
-        document.getElementById("productionForm").hidden = true;
-
-        alert("Production added successfully!");
-    });
-
-// 7. Delete Production
-function deleteProduction(index) {
-    const confirmation = confirm(
-        "Are you sure you want to delete this production?"
-    );
-
-    if (confirmation) {
-        productions.splice(index, 1);
-
-        localStorage.setItem(
-            "productions",
-            JSON.stringify(productions)
-        );
-
-        displayProductions();
-    }
-}
-
-// 8. Login Form Demo
-document.getElementById("loginForm")
-    .addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-        alert(
-            "Login form works! MySQL authentication will be added later."
-        );
-    });
-
-// 9. Sign Up Form Demo
-document.getElementById("signupForm")
-    .addEventListener("submit", function (event) {
-
-        event.preventDefault();
-
-        alert(
-            "Sign Up form works! Account creation will be connected to MySQL later."
-        );
-    });
-
-// 10. Display Existing Productions
-displayProductions();
