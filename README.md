@@ -1,14 +1,28 @@
-# Theater Production System
+# StageSync
 
-## Project Information
-
-- University: Morgan State University
-- Course: COSC 459
-- Developers: Anaya Efferson and Phillip Massey
+**Every production. Perfectly coordinated.**
 
 ## Project Overview
 
-The Theater Production System is a web-based application designed to centralize theater production management, cast assignments, rehearsal scheduling, performances, costumes, ticket sales and user account administration.
+StageSync is a database-driven theater production management system designed to simplify behind-the-scenes theater operations through one centralized platform.
+
+## Development Team
+
+- Anaya Efferson
+- Phillip Massey
+- Morgan State University
+- COSC 459
+
+## Core Features
+
+- Secure user registration and authentication
+- Role-based dashboards
+- Production management
+- Actor and role management
+- Rehearsal and performance scheduling
+- Costume management
+- Ticket sales management
+- Administrative account management
 
 ## Technologies Used
 
@@ -19,66 +33,49 @@ The Theater Production System is a web-based application designed to centralize 
 - MySQL
 - MAMP
 - phpMyAdmin
+- Git and GitHub
 
-## System Features
+## Database Structure
 
-- User registration and authentication
+StageSync uses eight related database tables:
+
+- Production
+- Actor
+- UserAccount
+- Role
+- Rehearsal
+- Performance
+- Costume
+- TicketSale
+
+## Security and Validation
+
 - Password hashing and verification
 - Session-based authentication
 - Role-based access control
-- Production management
-- Actor and cast assignment management
-- Rehearsal and performance scheduling
-- Costume management
-- Ticket sales and revenue tracking
-- User account administration
-- Database-driven dashboards and images
-- Input validation and business rule enforcement
+- Prepared SQL statements
+- CSRF protection
+- Server-side input validation
+- Foreign key constraints
 
-## Database Tables
+## Installation
 
-1. Production
-2. Actor
-3. Role
-4. Rehearsal
-5. Performance
-6. Costume
-7. TicketSale
-8. UserAccount
-
-## Installation Instructions
-
-1. Install MAMP or another compatible PHP and MySQL environment.
-2. Start Apache and MySQL.
-3. Extract the TheaterProductionSystem folder into the web server's document root.
+1. Install and launch MAMP.
+2. Place the TheaterProductionSystem folder inside the htdocs directory.
+3. Start Apache and MySQL.
 4. Open phpMyAdmin.
-5. Create a database named theater_production_system if it does not already exist.
-6. Import theater_production_system.sql into the database.
-7. Update db.php if your MySQL credentials or port differ from the provided configuration.
-8. Open the application in your browser.
+5. Import theater_production_system.sql.
+6. Configure db.php to match your local database credentials.
+7. Open http://localhost:8888/TheaterProductionSystem/index.php.
 
-Default MAMP application URL:
+## User Roles
 
-http://localhost:8888/TheaterProductionSystem/index.php
+**Actor:** View assigned productions, roles, costumes and schedules.
 
-## Demonstration Accounts
+**Director:** Manage productions, actors, roles, rehearsals, performances and costumes.
 
-| Account Type | Email | Password |
-|---|---|---|
-| Administrator | admin@example.com | Theater2026! |
-| Director | director@example.com | Theater2026! |
-| Actor | jordan@example.com | Theater2026! |
+**Administrator:** Manage production records, user accounts and ticket sales.
 
-These accounts are provided for local demonstration and grading purposes only.
+## Project Purpose
 
-## User Permissions
-
-**Actors:** View assigned productions, roles, rehearsals, performances and costumes.
-
-**Directors:** Manage productions, actors, roles, rehearsals, performances and costumes.
-
-**Administrators:** Access production management, ticket sales and user account administration.
-
-## Security
-
-The application implements password hashing, prepared SQL statements, session-based authentication, role-based authorization, CSRF protection and server-side input validation.
+StageSync was developed to demonstrate relational database design, full-stack web development, secure authentication and CRUD functionality in a practical theater management application.

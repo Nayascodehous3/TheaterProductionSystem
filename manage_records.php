@@ -490,7 +490,7 @@ function displayValue($value, $type, $options) {
 <nav class="navbar">
 
     <div class="logo">
-        Theater Production System
+        StageSync
     </div>
 
     <div class="nav-links">
@@ -760,7 +760,7 @@ function displayValue($value, $type, $options) {
 </section>
 
 <footer>
-    Theater Production System
+    StageSync
 </footer>
 
 </body>

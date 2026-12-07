@@ -76,7 +76,7 @@ if ($user["account_role"] === "Administrator") {
 <nav class="navbar">
 
     <div class="logo">
-        Theater Production System
+        StageSync
     </div>
 
     <div class="nav-links">
@@ -139,7 +139,7 @@ if ($user["account_role"] === "Administrator") {
 </section>
 
 <footer>
-    Theater Production System
+    StageSync
 </footer>
 
 </body>

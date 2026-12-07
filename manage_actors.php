@@ -311,7 +311,7 @@ $actors = $result->fetch_all(MYSQLI_ASSOC);
     <nav class="navbar">
 
         <div class="logo">
-            Theater Production System
+            StageSync
         </div>
 
         <div class="nav-links">
@@ -571,7 +571,7 @@ $actors = $result->fetch_all(MYSQLI_ASSOC);
 
     <footer>
 
-        Theater Production System
+        StageSync
 
     </footer>
 

@@ -50,8 +50,7 @@ if (!preg_match(
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Theater Production System</title>
-
+    <title>StageSync | Theater Production Management</title>
     <link rel="stylesheet" href="style.css?v=13">
 
 </head>
@@ -61,7 +60,7 @@ if (!preg_match(
 <nav class="navbar">
 
     <div class="logo">
-        Theater Production System
+        StageSync
     </div>
 
     <div class="nav-links">
@@ -90,13 +89,15 @@ if (!preg_match(
 
     <div class="hero-content">
 
-        <h1>Theater Production System</h1>
+        <h1>StageSync</h1>
 
-        <p>
-            Bringing productions, performers and
-            theater operations together.
-        </p>
+        <h2>Every production. Perfectly coordinated.</h2>
 
+<p>
+    Simplify theater management with one powerful platform
+    for productions, actors, rehearsals, performances,
+    costumes, and ticket sales.
+</p>
         <button type="button" onclick="showLogin()">
 
             Get Started
@@ -241,7 +242,7 @@ if (!preg_match(
 
     <p>
 
-        The Theater Production System provides a
+        The StageSync provides a
         centralized platform for organizing theater
         productions, managing cast assignments,
         scheduling rehearsals and performances,
@@ -290,10 +291,9 @@ if (!preg_match(
 
 <footer>
 
-    <p>Theater Production System</p>
-
+    <p>&copy; 2026 StageSync. All rights reserved.</p>
+    <p>Developed by Anaya Efferson &amp; Phillip Massey</p>
     <p>Morgan State University | COSC 459</p>
-
 </footer>
 
 <script src="script.js?v=13"></script>

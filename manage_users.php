@@ -335,7 +335,7 @@ if (isset($_GET["edit"])) {
 <nav class="navbar">
 
     <div class="logo">
-        Theater Production System
+        StageSync
     </div>
 
     <div class="nav-links">
@@ -580,7 +580,7 @@ if (isset($_GET["edit"])) {
 </section>
 
 <footer>
-    Theater Production System
+    StageSync
 </footer>
 
 </body>

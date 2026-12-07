@@ -217,7 +217,7 @@ if ($account_role === "Actor") {
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Dashboard | Theater Production System</title>
+    <title>StageSync | Dashboard</title>
 
     <link rel="stylesheet" href="style.css?v=12">
 
@@ -228,7 +228,7 @@ if ($account_role === "Actor") {
 <nav class="navbar">
 
     <div class="logo">
-        Theater Production System
+        StageSync
     </div>
 
     <div class="nav-links">
@@ -280,7 +280,7 @@ if ($account_role === "Actor") {
         </h1>
 
         <p>
-            Welcome to your Theater Production System dashboard.
+            Welcome to your StageSync dashboard.
         </p>
 
         <span class="role-badge">
@@ -660,7 +660,7 @@ if ($account_role === "Actor") {
 
 <footer>
 
-    Theater Production System
+    StageSync
 
 </footer>
 
