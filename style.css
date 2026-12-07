@@ -1,30 +1,50 @@
+/* ========================================
+   THEATER PRODUCTION SYSTEM
+   General Website Styling
+======================================== */
 
-/* General Website Styling */
+:root {
+    --navy: #061a2e;
+    --dark-navy: #031526;
+    --card-navy: #102b45;
+    --gold: #d4a64f;
+    --light-gold: #e8c27a;
+    --white: #ffffff;
+    --muted-white: #e1e1e1;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #061a2e;
-    color: white;
+    background-color: var(--navy);
+    color: var(--white);
+    line-height: 1.6;
 }
 
 /* Navigation Bar */
+
 .navbar {
-    background-color: #031526;
+    background-color: var(--dark-navy);
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 5%;
     flex-wrap: wrap;
     gap: 15px;
+    border-bottom: 1px solid var(--gold);
 }
 
 .logo {
-    color: #d4a64f;
+    color: var(--gold);
     font-family: Georgia, serif;
     font-size: 19px;
 }
@@ -37,52 +57,79 @@ body {
 }
 
 .nav-links a {
-    color: white;
+    color: var(--white);
     text-decoration: none;
     font-size: 15px;
+    transition: color 0.2s;
 }
 
 .nav-links a:hover {
-    color: #d4a64f;
+    color: var(--gold);
 }
 
 /* Buttons */
-button {
-    background-color: #d4a64f;
-    color: #061a2e;
+
+button,
+.button {
+    display: inline-block;
+    background-color: var(--gold);
+    color: var(--navy);
     padding: 12px 22px;
     border: none;
     border-radius: 4px;
     cursor: pointer;
     font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
 }
 
-button:hover {
-    background-color: #e8c27a;
+button:hover,
+.button:hover {
+    background-color: var(--light-gold);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .nav-links button:first-of-type {
     background-color: transparent;
-    border: 1px solid #d4a64f;
+    border: 1px solid var(--gold);
+    color: var(--white);
+}
+
+.delete-button {
+    background-color: #a83232;
     color: white;
 }
 
+.delete-button:hover {
+    background-color: #c44141;
+}
+
 /* Homepage Hero */
+
 .hero {
     min-height: 550px;
     display: flex;
     align-items: center;
     padding: 70px 9%;
-    background:
+
+    background-color: var(--dark-navy);
+
+    background-image:
         linear-gradient(
             90deg,
             rgba(3, 21, 38, 0.98),
             rgba(3, 21, 38, 0.55)
         ),
-        url("images/theater.jpg");
+        var(--hero-image, none);
 
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
 .hero-content {
@@ -90,14 +137,15 @@ button:hover {
 }
 
 .hero-content > p:first-child {
-    color: #d4a64f;
+    color: var(--gold);
     font-size: 14px;
     margin-bottom: 12px;
+    letter-spacing: 2px;
 }
 
 .hero h1 {
     font-family: Georgia, serif;
-    color: #d4a64f;
+    color: var(--gold);
     font-size: clamp(32px, 5vw, 54px);
     font-weight: normal;
     line-height: 1.15;
@@ -111,60 +159,90 @@ button:hover {
 
 .hero-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
     margin-top: 25px;
 }
 
 .hero-buttons button:nth-child(2) {
     background: transparent;
-    border: 1px solid #d4a64f;
-    color: white;
+    border: 1px solid var(--gold);
+    color: var(--white);
 }
 
-/* Main Sections */
+/* Main Website Sections */
+
 #productions,
+#actors,
+#rehearsals,
+#performances,
+#roles,
+#costumes,
+#tickets,
 #about,
 #loginSection,
-#signupSection {
+#signupSection,
+#dashboard,
+.management-section {
     padding: 65px 9%;
 }
 
+section:not(.hero) {
+    border-bottom: 1px solid rgba(212, 166, 79, 0.15);
+}
+
 h2 {
-    color: #d4a64f;
+    color: var(--gold);
     font-family: Georgia, serif;
     font-size: 30px;
     margin-bottom: 18px;
 }
 
 h3 {
-    color: #d4a64f;
+    color: var(--gold);
     margin-bottom: 15px;
 }
 
-#productions p,
-#about p {
-    margin-bottom: 25px;
+section p {
+    margin-bottom: 18px;
     line-height: 1.6;
 }
 
 /* Forms */
+
 form {
     display: flex;
     flex-direction: column;
     gap: 15px;
     max-width: 450px;
     margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+label {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
 }
 
 input,
-textarea {
+textarea,
+select {
     width: 100%;
     padding: 13px;
-    border: 1px solid #d4a64f;
+    border: 1px solid var(--gold);
     border-radius: 4px;
-    background-color: #ffffff;
-    color: #061a2e;
+    background-color: var(--white);
+    color: var(--navy);
+    font-family: Arial, sans-serif;
     font-size: 15px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--light-gold);
+    outline-offset: 2px;
 }
 
 textarea {
@@ -172,33 +250,76 @@ textarea {
     resize: vertical;
 }
 
+input[type="file"] {
+    background-color: var(--card-navy);
+    color: var(--white);
+}
+
 form button {
     align-self: flex-start;
 }
 
+/* Authentication Sections */
+
+#loginSection,
+#signupSection {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 40px;
+    background-color: var(--card-navy);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+}
+
+#loginSection form,
+#signupSection form {
+    max-width: 100%;
+}
+
+#loginSection form button,
+#signupSection form button {
+    width: 100%;
+}
+
+#loginSection a,
+#signupSection a {
+    color: var(--gold);
+}
+
 /* Production Form */
+
 #productionForm {
-    background-color: #102b45;
+    background-color: var(--card-navy);
     padding: 25px;
+    border: 1px solid var(--gold);
     border-radius: 8px;
     margin-top: 25px;
     max-width: 550px;
 }
 
-/* Production List */
-#productionList {
+/* Management Card Layouts */
+
+#productionList,
+#actorList,
+#rehearsalList,
+#performanceList,
+#roleList,
+#costumeList,
+#ticketList {
     display: grid;
     grid-template-columns:
-        repeat(auto-fit, minmax(240px, 1fr));
+        repeat(auto-fit, minmax(min(240px, 100%), 1fr));
     gap: 20px;
     margin-top: 30px;
+    margin-bottom: 30px;
 }
 
 .production-card {
-    background-color: #102b45;
-    border: 1px solid #d4a64f;
+    background-color: var(--card-navy);
+    border: 1px solid var(--gold);
     padding: 25px;
     border-radius: 8px;
+    overflow-wrap: anywhere;
 }
 
 .production-card h3 {
@@ -206,16 +327,179 @@ form button {
 }
 
 .production-card p {
-    color: #e1e1e1;
+    color: var(--muted-white);
+    margin-bottom: 12px;
+}
+
+.production-card button {
+    margin-top: 10px;
+    margin-right: 8px;
+}
+
+.production-card img {
+    display: block;
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 18px;
+}
+
+/* Dashboard */
+
+.dashboard-header {
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 36px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.dashboard-card {
+    background-color: var(--card-navy);
+    border: 1px solid var(--gold);
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.dashboard-card h3 {
+    font-size: 17px;
+}
+
+.dashboard-card .stat-number {
+    color: var(--gold);
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: var(--gold);
+    color: var(--navy);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Database Tables */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin: 25px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-navy);
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(212, 166, 79, 0.3);
+}
+
+th {
+    background-color: var(--dark-navy);
+    color: var(--gold);
+}
+
+td {
+    color: var(--white);
+}
+
+tbody tr:hover {
+    background-color: #173750;
+}
+
+/* Success and Error Messages */
+
+.message {
+    padding: 14px 18px;
+    margin: 20px 0;
+    border-radius: 5px;
+}
+
+.success-message {
+    background-color: #163c2b;
+    border: 1px solid #49b879;
+    color: #a8f0c6;
+}
+
+.error-message {
+    background-color: #491e25;
+    border: 1px solid #d96363;
+    color: #ffd1d1;
+}
+
+.info-message {
+    background-color: var(--card-navy);
+    border: 1px solid var(--gold);
+    color: var(--white);
+}
+
+.empty-state {
+    color: var(--muted-white);
+    padding: 25px;
+    text-align: center;
+}
+
+/* Ticket Sales Summary */
+
+.ticket-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.ticket-summary .production-card {
+    text-align: center;
+    padding: 25px;
+}
+
+#totalTicketsSold,
+#totalTicketRevenue {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--gold);
+    margin: 15px 0;
+}
+
+/* Footer */
+
+footer {
+    background-color: var(--dark-navy);
+    color: var(--muted-white);
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid var(--gold);
 }
 
 /* Keep Hidden Forms Hidden */
+
 [hidden] {
     display: none !important;
 }
 
 /* Mobile Screens */
+
 @media (max-width: 700px) {
+
     .navbar {
         padding: 20px;
     }
@@ -230,9 +514,55 @@ form button {
     }
 
     #productions,
+    #actors,
+    #rehearsals,
+    #performances,
+    #roles,
+    #costumes,
+    #tickets,
     #about,
-    #loginSection,
-    #signupSection {
+    #dashboard,
+    .management-section {
         padding: 45px 25px;
     }
+
+    #loginSection,
+    #signupSection {
+        margin: 25px 15px;
+        padding: 25px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 28px;
+    }
+
+    .ticket-summary {
+        grid-template-columns: 1fr;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+}
+/* Logout Button */
+
+.logout-form {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+}
+
+.nav-links .logout-form button {
+    background-color: #d4a64f;
+    color: #061a2e;
+    border: 1px solid #d4a64f;
+}
+
+.nav-links .logout-form button:hover {
+    background-color: #e8c27a;
 }

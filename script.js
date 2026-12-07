@@ -1,75 +1,122 @@
-
-// Show Login Section
-
 function showLogin() {
 
-    document.getElementById("loginSection").hidden = false;
+    const login = document.getElementById("loginSection");
+    const signup = document.getElementById("signupSection");
 
-    document.getElementById("signupSection").hidden = true;
+    if (!login || !signup) return;
 
-    document.getElementById("loginSection").scrollIntoView({
+    login.hidden = false;
+    signup.hidden = true;
+
+    login.scrollIntoView({
         behavior: "smooth"
     });
 
 }
-
-
-// Show Signup Section
 
 function showSignup() {
 
-    document.getElementById("signupSection").hidden = false;
+    const login = document.getElementById("loginSection");
+    const signup = document.getElementById("signupSection");
 
-    document.getElementById("loginSection").hidden = true;
+    if (!login || !signup) return;
 
-    document.getElementById("signupSection").scrollIntoView({
+    signup.hidden = false;
+    login.hidden = true;
+
+    signup.scrollIntoView({
         behavior: "smooth"
     });
 
 }
 
+function showMessage(id, message, success = false) {
 
-// Show Production Form
+    const element = document.getElementById(id);
 
-function showProductionForm() {
+    if (!element) return;
 
-    const form = document.getElementById("productionForm");
+    element.textContent = message;
 
-    form.hidden = !form.hidden;
+    element.className = success
+        ? "message success-message"
+        : "message error-message";
+
+    element.hidden = false;
 
 }
 
+document.addEventListener("DOMContentLoaded", function () {
 
-// Display Signup Messages
+    const params = new URLSearchParams(
+        window.location.search
+    );
 
-document.addEventListener("DOMContentLoaded", function() {
+    const loginStatus = params.get("login");
+    const signupStatus = params.get("signup");
 
-    const params = new URLSearchParams(window.location.search);
+    const loginMessages = {
 
-    const status = params.get("signup");
-
-    const message = document.getElementById("signupMessage");
-
-    if (!status || !message) {
-        return;
-    }
-
-    document.getElementById("signupSection").hidden = false;
-
-    const messages = {
-
-        success: "Account created successfully!",
-
-        exists: "This email is already registered.",
+        empty: "Please complete all required fields.",
 
         invalid: "Please enter a valid email address.",
 
-        empty: "Please fill in all fields.",
+        incorrect: "Incorrect email or password.",
 
-        error: "Something went wrong. Please try again."
+        error: "Unable to log in. Please try again."
 
     };
 
-    message.textContent = messages[status] || "";
+    const signupMessages = {
+
+        empty: "Please complete all required fields.",
+
+        invalid: "Please enter valid account information.",
+
+        weak: "Password must contain 8 to 72 bytes.",
+
+        exists: "An account with this email already exists.",
+
+        error: "Unable to create your account. Please try again."
+
+    };
+
+    if (signupStatus === "success") {
+
+        showLogin();
+
+        showMessage(
+            "loginMessage",
+            "Account created successfully. You may now log in.",
+            true
+        );
+
+    } else if (signupStatus && signupMessages[signupStatus]) {
+
+        showSignup();
+
+        showMessage(
+            "signupMessage",
+            signupMessages[signupStatus]
+        );
+
+    } else if (loginStatus && loginMessages[loginStatus]) {
+
+        showLogin();
+
+        showMessage(
+            "loginMessage",
+            loginMessages[loginStatus]
+        );
+
+    } else if (window.location.hash === "#loginSection") {
+
+        showLogin();
+
+    } else if (window.location.hash === "#signupSection") {
+
+        showSignup();
+
+    }
 
 });

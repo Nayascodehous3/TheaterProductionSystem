@@ -1,91 +1,144 @@
 <?php
 
-// ------------------------------------------------------------
-// signup.php  (complete file; replace your entire signup.php)
-// Set DEBUG to true to see the real error on screen while testing.
-// Set it back to false when everything works.
-// ------------------------------------------------------------
-const DEBUG = true;
+require_once 'db.php';
 
-if (DEBUG) {
-    ini_set('display_errors', 1);
-    error_reporting(E_ALL);
-}
-
-// Make mysqli throw exceptions so errors can be caught
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-
-include 'db.php';
-
-// Redirect back to the homepage with a status, or show it in debug mode
-function finish($status, $detail = "")
+// Redirect with registration feedback
+function finish($status)
 {
-    global $conn;
+    header(
+        "Location: index.php?signup=" .
+        urlencode($status) .
+        "#signupSection"
+    );
 
-    if (isset($conn) && $conn instanceof mysqli) {
-        $conn->close();
-    }
-
-    if (DEBUG && $status !== "success") {
-        die("<pre>Signup status: $status\n$detail</pre>");
-    }
-
-    header("Location: index.html?signup=" . $status . "#signupSection");
     exit();
 }
 
-// Only accept form submissions (POST)
+// Only accept POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    if (DEBUG) {
-        die("Form was not submitted via POST. Check the form's action and method, and open the site through MAMP (http://localhost:8888), not as a file.");
-    }
-    header("Location: index.html");
+
+    header("Location: index.php#signupSection");
     exit();
+
 }
 
-// Read and clean the form values
+// Retrieve registration information
 $first_name = trim($_POST["first_name"] ?? "");
-$last_name  = trim($_POST["last_name"] ?? "");
-$email      = trim($_POST["email"] ?? "");
-$password   = $_POST["password"] ?? "";
+$last_name = trim($_POST["last_name"] ?? "");
+$email = trim($_POST["email"] ?? "");
+$password = $_POST["password"] ?? "";
 
-// Validate
-if ($first_name === "" || $last_name === "" || $email === "" || $password === "") {
+// Validate required fields
+if (
+    $first_name === "" ||
+    $last_name === "" ||
+    $email === "" ||
+    $password === ""
+) {
     finish("empty");
 }
 
+// Validate email
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     finish("invalid");
 }
 
-// Hash the password (never store plain text)
-$password_hash = password_hash($password, PASSWORD_DEFAULT);
+// Validate field lengths
+if (
+    strlen($first_name) > 100 ||
+    strlen($last_name) > 100 ||
+    strlen($email) > 150
+) {
+    finish("invalid");
+}
 
-// Insert into the existing UserAccount table
+// Validate password length
+if (strlen($password) < 8 || strlen($password) > 72) {
+    finish("weak");
+}
+
+// Hash the password securely
+$password_hash = password_hash(
+    $password,
+    PASSWORD_DEFAULT
+);
+
+// New registrations receive the Actor role
+$account_role = "Actor";
+
 try {
 
-    $sql = "INSERT INTO UserAccount (first_name, last_name, email, password_hash)
-            VALUES (?, ?, ?, ?)";
+    // Check whether the email already exists
+    $check = $conn->prepare(
+        "SELECT user_id
+         FROM UserAccount
+         WHERE email = ?"
+    );
+
+    $check->bind_param("s", $email);
+
+    $check->execute();
+
+    $check->store_result();
+
+    if ($check->num_rows > 0) {
+
+        $check->close();
+
+        finish("exists");
+
+    }
+
+    $check->close();
+
+    // Insert the new account into MySQL
+    $sql = "INSERT INTO UserAccount (
+                first_name,
+                last_name,
+                email,
+                password_hash,
+                account_role
+            )
+            VALUES (?, ?, ?, ?, ?)";
 
     $stmt = $conn->prepare($sql);
-    $stmt->bind_param("ssss", $first_name, $last_name, $email, $password_hash);
+
+    $stmt->bind_param(
+        "sssss",
+        $first_name,
+        $last_name,
+        $email,
+        $password_hash,
+        $account_role
+    );
+
     $stmt->execute();
 
-    if ($stmt->affected_rows < 1) {
+    if ($stmt->affected_rows !== 1) {
+
         $stmt->close();
-        finish("error", "Insert ran but no rows were added.");
+
+        finish("error");
+
     }
 
     $stmt->close();
+
+    $conn->close();
+
+    // Registration successful
     finish("success");
 
 } catch (mysqli_sql_exception $e) {
 
     error_log($e->getMessage());
 
-    // 1062 = duplicate entry (email already registered)
-    $status = ($e->getCode() == 1062) ? "exists" : "error";
+    if ($e->getCode() == 1062) {
 
-    finish($status, "MySQL error " . $e->getCode() . ": " . $e->getMessage());
+        finish("exists");
+
+    }
+
+    finish("error");
 
 }
